@@ -8,7 +8,12 @@ from uploader_service.config import config
 
 class VectorDBClient:
     def __init__(self):
-        self.client = qc.QdrantClient(url=config.vbase.url, port=config.vbase.port)
+        if config.vbase.api_key:
+            # Qdrant Cloud — URL already contains protocol+host, no port needed
+            self.client = qc.QdrantClient(url=config.vbase.url, api_key=config.vbase.api_key)
+        else:
+            # Local Qdrant
+            self.client = qc.QdrantClient(url=config.vbase.url, port=config.vbase.port)
         self.dimension = config.vbase.vector_size
         self.METRIC = qmodels.Distance.DOT
         self.METRICv2 = qmodels.Distance.COSINE
