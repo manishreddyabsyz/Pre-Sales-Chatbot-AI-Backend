@@ -1,6 +1,0 @@
-image:
-  repository: daenerio/cb-data-uploader
-  tag: 0.1.0-beta
-
-imagePullSecrets:
-  - name: "daenerio-registry-secret"
